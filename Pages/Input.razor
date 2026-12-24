@@ -1,0 +1,137 @@
+﻿@page "/Input"
+@layout OtherLayout 
+@using System.Data
+
+
+@inject Microsoft.AspNetCore.Components.NavigationManager navigationManager
+<link href="css/inputpage.css" rel="stylesheet" />
+<title>.INPUTpage.</title>
+<div class="spancenter">
+<span>@((MarkupString)link2)</span><!--קישור לעמוד -->
+    <span>@((MarkupString)link)</span><!--לא מצליח להכנס -תגובה-->
+</div>
+<div class="div1">
+    <b>Firstname:</b>
+<br />
+<input type="text" @bind-value=FirstName><!--מקשר בין מה שהכנסת לפרמטר שב@code-->
+</div>
+<div class="div2">
+    <b>Lastname:</b>
+    <br />
+<input type="text" @bind-value=LastName>
+</div>
+<div class="div3">
+    <b>Your age:</b>
+    <br />
+<input type="number" @bind-value=age>
+</div>
+<div class="div4">
+    <b>Your Birth year:</b>
+    <br />
+    <input type="number" @bind-value=Birth>
+</div>
+<div class="div5">
+    <b>password:</b>
+    <br />
+    <input type="text" @bind-value=password>
+</div>
+<div class="savebottommargin"><button @onclick="Save" class="savebottom">Save</button></div>
+<span>@msg</span>
+
+
+
+
+
+@code {
+
+    private string FirstName="";
+    private string LastName="";
+    private int age=9;
+    private int Birth=2014;
+    private string password="";
+
+    private string sqlInsert;
+    private string msg;
+    private string link;
+    private string link2;
+
+
+    protected void Save()
+    {
+
+        if ((age >= 10 && age <= 30) && (FirstName.Length > 1 && LastName.Length > 1 && password.Length>1))
+        {
+            string sql = $"INSERT INTO [Table] ([FirstName],[LastName],[Birth],[age],[password])VALUES ('{FirstName}', '{LastName}','{Birth}','{age}','{password}')";
+            //מוסיפה שורה חדשה לטבלה שלי עם הערכים המוצבים
+            if (Dal.Execute(sql)) msg = "Success";
+            else msg = "Error";
+            sqlInsert = sql; //זמני
+            link = "";
+            link2 ="<div class='divtoinputpage'>";
+            link2 += $"<p>Welcome to my site! {FirstName} {LastName} </p>";
+            link2 += "<a href='/Main' class='thelinktoinputpage'>Go to the site!</a>";
+            link2 += "</div>";
+
+        }
+        else if (FirstName != "" && LastName != "")
+        {
+            if (!(age >= 10 && age <= 30) && !(FirstName.Length > 1 && LastName.Length > 1))
+            {
+                link = "<div class='divtoinputpage1'>";
+                link += $"<p>Your age is not in our expectations ☹️, sorry";
+                link += "<br>";
+                link += $"And Your name isn't areal name ☹️, sorry";
+                link += "<br>";
+                link += $"You can't enter this site ,(if it's your real name) : '{FirstName} {LastName}' ☹️, sorry </p>";
+                link += "</div>";
+
+            }
+            else if (!(age >= 10 && age <= 30))
+            {
+                link = "<div class='divtoinputpage1'>";
+                link += $"<p>Your age is not in our expectations ☹️, sorry";
+                link += "<br>";
+                link += $"You can't enter this site {FirstName} {LastName} ☹️, sorry </p>";
+                link += "</div>";
+
+            } 
+            else if (!(FirstName.Length > 1 && LastName.Length > 1))
+            {
+                link = "<div class='divtoinputpage1'>";
+                link += $"<p>Your name isn't areal name ☹️, sorry";
+                link += "<br>";
+                link += $"You can't enter this site ,(if it's your real name) : '{FirstName} {LastName}' ☹️, sorry </p>";
+                link += "</div>";
+
+            }
+            else
+            {
+                link = "<div class='divtoinputpage1'>";
+                link += $"<p>Your password must be above 1 char ☹️, sorry";
+                link += "<br>";
+                link += $" So You can't enter this site : '{FirstName} {LastName}' ☹️, sorry </p>";
+                link += "</div>";
+
+
+            }
+
+        }
+        else
+        {
+            link = "<div class='divtoinputpage1'>";
+            link += $"<p>Your name is not in our expectations:";
+            link += "<br>";
+            link += $"enter firstname/lastname";
+            link += "<br>";
+            link += $"You can't enter this site ☹️, sorry </p>";
+            link += "</div>";
+        }
+
+    }
+   }
+
+
+   
+
+
+   

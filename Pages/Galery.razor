@@ -1,0 +1,89 @@
+﻿@page "/Galery"
+@inject IJSRuntime JSRuntime
+<title>....! GALERY OF HUMER SYMPSON !...</title>
+<link href="css/galery.css" rel="stylesheet" />
+
+   <div class="header">
+    <h1>How are you feeling about my site right now? 🤔</h1>
+   </div>
+
+ 
+
+ <div class="main">
+<div class="gallery">
+  <a target="_blank" href="images/homersad.jpg">
+    <img src="images/homersympson.jpg" alt="homersad" >
+  </a>
+  <div class="desc">sad</div>
+</div>
+
+<div class="gallery">
+  <a target="_blank" href="images/homerhappy.jpg">
+    <img src="images/homersympson.jpg" alt="homerhappy" >
+  </a>
+  <div class="desc">happy</div>
+</div>
+
+
+<div class="gallery">
+   <a target="_blank" href="images/homerdepresed.jpg">
+    <img src="images/homersympson.jpg" alt="homerdepressed">
+  </a>
+  <div class="desc">depressed</div>
+</div>
+
+
+<div class="gallery">
+   <a target="_blank" href="images/homertired.jpg">
+   <img src="images/homersympson.jpg" alt="homertired">
+  </a>
+  <div class="desc">tired</div>
+</div>
+
+
+<div class="gallery">
+  <a target="_blank" href="images/homerlove.jpg">
+    <img src="images/homersympson.jpg" alt="homer love struck" >
+  </a>
+  <div class="desc">love</div>
+</div>
+
+<div class="gallery">
+   <a target="_blank" href="images/homerfurious.jpg">
+    <img src="images/homersympson.jpg" alt="homer Furious" >
+  </a>
+  <div class="desc">Furious</div>
+</div>
+
+<div class="gallery">
+   <a target="_blank" href="images/homergenius.jpg">
+    <img src="images/homersympson.jpg" alt="homergenius" >
+  </a>
+  <div class="desc">genius</div>
+</div>
+
+<div class="gallery">
+   <a target="_blank" href="images/homerDisappointed in life.jpg">
+    <img src="images/homersympson.jpg" alt="homer Disappointed" >
+  </a>
+  <div class="desc">Dead</div>
+</div>
+
+
+<div class="gallery">
+   <a target="_blank" href="images/homersurprised.jpg">
+    <img src="images/homersympson.jpg" alt="homer surprised" >
+  </a>
+  <div class="desc">surprised</div>
+</div>
+</div><!--the main class-->
+
+
+<div class="footer">
+ <h2>Humer Sympson</h2>
+</div>
+
+@code {
+    protected override void OnAfterRender(bool firstRender)
+    { JSRuntime.InvokeAsync<string>("setActiveElement", "galery"); }
+}

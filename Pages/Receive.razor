@@ -1,0 +1,80 @@
+﻿@page "/Receive"
+@layout OtherLayout 
+@inject IJSRuntime JSRuntime
+@inject Microsoft.AspNetCore.Components.NavigationManager navigationManager
+<link href="css/table.css" rel="stylesheet" />
+<title>.INFOTMATIONpage.</title>
+
+<h1 title="Hey and welcom to my website!!"><i><u>Information</u></i></h1>
+<hr>
+<div class="divtoinfotmationpage">
+    <p>Welcome to my Receive page!</p>
+    <a href="/main" class="thelinktoinformationpage">Go to Home page</a>
+</div>
+
+<div>@((MarkupString)tableString)</div>
+<hr>
+<span></span>
+<h2>total : @total</h2>
+
+@code {
+    @using System.Data;
+    private string sqlInsert;
+    private string msg;
+    private string tableString;
+    private string total;
+
+
+
+    private void ToTableString(DataTable dataTable)
+    {
+        tableString = "<table>";
+
+        tableString += "<tr>";
+        tableString += "<th><u><i>First Name: </i></u></th>";
+        tableString += "<th><u><i>Last Name:</i></u></th>";
+        tableString += "<th><u><i> Birth Year: </i></u></th>";
+        tableString += "<th></th>";
+        tableString += "<th></th>";
+
+        tableString += "</tr>";
+        //Data rows
+        for (int i = 0; i < dataTable.Rows.Count; i++)
+        {  
+            int id = (int)dataTable.Rows[i]["Id"];//לא משומש- לא יפה
+            int age = (int)dataTable.Rows[i]["age"];
+            int Birth = (int)dataTable.Rows[i]["Birth"];
+            string FirstName = dataTable.Rows[i]["FirstName"].ToString();    
+            string LastName = dataTable.Rows[i]["LastName"].ToString();  
+            string password = dataTable.Rows[i]["password"].ToString();
+
+            string linkUpdate = $"/Update/{id}/{FirstName}/{LastName}/{age}/{Birth}/{password}";
+            string linkDelete = $"/DeleteUser/{id}/{FirstName}/{LastName}/{age}/{Birth}/{password}";
+
+            tableString += "<tr>";
+            tableString += $"<td>{FirstName}</td>";
+            tableString += $"<td>{LastName}</td>";
+            tableString += $"<td title='his age is: {age}'>{Birth}</td>";
+            tableString += $"<td><a href=\"{linkUpdate}\">Update 🔄</a></td>";
+            tableString += $"<td><a href=\"{linkDelete}\">Delete ⛔</a></td>";
+
+            tableString += "</tr>";
+        }
+        tableString += "</table>";
+       
+    }
+    protected void GetData()//מפעילה את הפעולה המביאה את הנתונים ממסד הנתונים ודואגת להציגו בעמוד
+    {
+        string sqlSelect = $"SELECT * FROM [Table] ORDER BY [FirstName],[LastName],[Birth],[age]";
+
+        DataTable dataTable = Dal.GetDataTable(sqlSelect);
+        ToTableString(dataTable);
+        total = dataTable.Rows.Count.ToString();
+
+    }
+
+    protected override void OnInitialized()
+    {
+        GetData();
+    }
+}

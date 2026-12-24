@@ -1,0 +1,54 @@
+﻿@page "/Main"
+@inject IJSRuntime JSRuntime
+<link href="css/mainpagestyle.css" rel="stylesheet" />
+
+
+<title>🤩MY MAIN WEBSITE🥵</title>
+
+<!--מידע לדוגמא-->
+<br />
+<h2 class="h2intraduction">
+    🤔 What is a Programming Language? 🤔
+</h2>
+<br>
+<br>
+
+<div class="learning-resources">
+    <ul>
+        <li>Programming languages are used to write instructions for computers to follow and execute tasks.</li>
+        <li>They provide a set of rules and syntax for writing code in a structured and understandable way.</li>
+        <li>Programming languages enable developers to create software, websites, apps, and more.</li>
+        <li>Different programming languages have different strengths, purposes, and target platforms.</li>
+        <li>Popular programming languages include Python, Java, C++, JavaScript, and Ruby.</li>
+        <li>Each programming language has its own unique features, libraries, and frameworks that make it suitable for specific tasks.</li>
+        
+    </ul>
+</div>
+
+<br />
+<div id="NOPClicked" class="divtoinfotmationpage2">
+    <p>Are you the Host?</p>
+    <a href="/Receive" class="thelinktoinformationpage2">yes!</a>
+    <span onclick="ff()" class="thelinktoinformationpage2">NOP</span>
+
+</div>
+<div id="NOPClickeAboutme" class="divtoinfotmationpage3">
+    <p>You Should Know About the Host!</p>
+    <a class="thelinktoinformationpage3" href="/AboutMe">ABOUT the Host</a>
+
+
+</div>
+<br>
+<br>
+<br>
+
+
+<div class="date divim" id="date"></div>
+<div id="commentfortime" class="commentfortime"></div>
+@code {
+    protected override void OnAfterRender(bool firstRender)
+    { JSRuntime.InvokeAsync<string>("setActiveElement", "main"); }
+}
+
+
+

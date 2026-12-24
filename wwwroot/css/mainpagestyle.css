@@ -1,0 +1,94 @@
+﻿body {
+    /*background-color: burlywood;*/
+    background-image: url('../images/desertpic.jpg');
+    background-size: cover;
+}
+
+h3, pre, p {
+    color: black;
+}
+.h2intraduction {
+    font-family: 'Arbutus';
+    font-size: 25px;
+    position: absolute;
+    left: 5%;
+}
+
+
+.divtoinfotmationpage2 {
+    background-color: #F2F2F2;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    display: inline-block;
+    position: absolute;
+    bottom: 20%;
+    right: 5%;
+} 
+
+    .divtoinfotmationpage2 p {
+        font-size: 24px;
+        margin-bottom: 10px
+    }
+ 
+.thelinktoinformationpage2 {
+    display: inline-block;
+    background-color: #4CAF50;
+    color: white;
+    font-size:18px;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+.thelinktoinformationpage2:hover {
+    color:black;
+}
+.NOPClicked{
+    display:none;
+}
+
+.divtoinfotmationpage3 {
+    background-color: #F2F2F2;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    display: none;/**/
+    position: absolute;
+    bottom: 20%;
+    right: 5%;
+}
+
+    .divtoinfotmationpage3 p {
+        font-size: 24px;
+        margin-bottom: 10px
+    }
+
+.thelinktoinformationpage3 {
+    display: inline-block;
+    background-color: #4CAF50;
+    color: white;
+    font-size: 18px;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+.NOPClickeAboutme {
+    display: inline-block;
+}
+
+
+
+.learning-resources {
+    padding: 25px;
+    margin-top: 20px;
+}
+    .learning-resources li {
+        font-family: 'Roboto', sans-serif;
+        font-size: 20px;
+        margin-left: 10%;
+        width: 70%;
+        margin-bottom: 15px;
+        float: none;
+    }
+
+   

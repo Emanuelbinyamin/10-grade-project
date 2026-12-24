@@ -1,0 +1,169 @@
+﻿* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+.active {
+    background: linear-gradient(90deg, #a17fe0, transparent) #5D26C1;
+}
+
+li {
+    float: left;
+}
+
+li a, .dropbtn {
+/* dropdown הרי לא שמתי קישור ב*/
+/*ולכן מגדיר את אותם תכונות גם לשם*/
+    display: inline-block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+
+    li a .dropdown-content:hover {
+        border-bottom: 2px solid #65267d;
+    }
+  
+
+.dropdown-content a:hover {
+    background: linear-gradient(90deg, aquamarine, transparent) #a17fe0;
+}
+
+.dropdown-content a:active {
+    background-color: #b9c477; /*  the background color will be combaind(insted of:#a17fe0)  */
+}
+
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    width: 150px;
+    border: 1px solid black;
+    opacity: 0.9;
+    z-index:1;
+    transition:3s;
+}
+
+    .dropdown-content a {
+    color: black;
+    padding: 13px 15px;
+    display: block;
+    text-align: center;
+    }
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+
+.nav {
+    display: inline-block;
+    width:100%;
+    background: linear-gradient(90deg, #17d6d4, transparent) #1e7c87;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    color: #fff;
+    text-decoration: none;
+    transition: background-color 4s;
+    text-align:center;
+    list-style-type: none;
+
+}
+
+    .nav:hover {
+        background-color: #b61ee9;
+    }
+
+    .nav:active {
+        background-color: #829d21;
+    }
+/*
+    #myText{display:inline;}
+*/
+a {
+    text-decoration: none;
+}
+
+.home {
+        color: antiquewhite;
+
+}
+
+
+
+body {
+    font-size: 14pt;
+    color: black;
+   
+}
+pre, .linktomainpage ,p {
+    font-family: 'Shadows Into Light Two';
+}
+.divim {
+    font-size: 14pt;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.clock {
+    float: right;
+    color: #f1f1f1;
+    padding: 14px 16px;
+    text-align: center;
+    text-decoration: none;
+}
+
+
+
+
+.date {
+    color: black;
+    padding: 12px 16px;
+    position:fixed;
+    right:0%;
+    bottom:0%;
+    color:aquamarine;
+    font-size:16pt;
+}
+
+.randomcolor {
+    font-size: 17px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    padding: 14px 16px;
+    position: absolute;
+    right: 0%;
+    top:3%;
+}
+
+.commentfortime {
+    font-size: 18px;
+    font-family: 'Rye';
+    padding: 16px 16px;
+    position: fixed;
+    left: 0%;
+    bottom: 0px;
+    opacity:0.9;
+}
+a {/*ליתר בטחון*/
+    text-decoration: none;
+}
+.night {
+    background-color: #3e5888;
+    color: #0c2236;
+}
+
+.morning {
+    background-color: #87ceeb;
+    color: #0c2236;
+}
+
+.afternoon {
+    background-color: aquamarine;
+    color: #0c2236;
+}
+
+.evening {
+    background-color: #1e7c87;
+    color: #0c2236;
+}

@@ -1,0 +1,73 @@
+﻿@page "/"
+@layout OtherLayout
+<link href="css/Entery.css" rel="stylesheet" />
+<title>.Entery.</title>
+
+<div class="matrix-background">
+    <!-- Generate raindrops dynamically with Blazor C# -->
+    @foreach (var raindrop in Raindrops)
+    {
+        <div class="raindrop" style="left: @raindrop.Left; animation-duration: @raindrop.Duration; background-color: @raindrop.Color"></div>
+    }
+    <div class="container">
+        <div class="login"><a href="/Login"> Log in</a></div>
+        <div class="signup"><a href="/input">Sign Up</a></div>
+    </div>
+</div>
+
+@code {
+    private List<RaindropInfo> Raindrops { get; set; }
+    private string[] colors = { "#FF0000", "#00FF00", "#0000FF" };
+    private int colorIndex = 0;
+
+    protected override void OnInitialized()
+    {
+        PopulateRaindrops();
+        ChangeColorsPeriodically();
+    }
+
+    private async Task ChangeColorsPeriodically()
+    {
+        while (true)
+        {
+            await Task.Delay(3000);
+            ChangeRaindropColors();
+        }
+    }
+
+    private void ChangeRaindropColors()
+    {
+        colorIndex = (colorIndex + 1) % colors.Length;
+
+        foreach (var raindrop in Raindrops)
+        {
+            raindrop.Color = colors[colorIndex];
+        }
+
+        InvokeAsync(StateHasChanged); // Trigger a UI update
+    }
+
+    private void PopulateRaindrops()
+    {
+        Raindrops = new List<RaindropInfo>();
+        Random random = new Random();
+        int numberOfRaindrops = 500;
+
+        for (int i = 0; i < numberOfRaindrops; i++)
+        {
+            Raindrops.Add(new RaindropInfo
+                {
+                    Left = $"{random.NextDouble() * 100}vw",
+                    Duration = $"{random.NextDouble() * 6 + 0.35}s",
+                    Color = colors[colorIndex]
+                });
+        }
+    }
+
+    private class RaindropInfo
+    {
+        public string Left { get; set; }
+        public string Duration { get; set; }
+        public string Color { get; set; }
+    }
+}

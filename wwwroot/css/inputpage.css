@@ -1,0 +1,88 @@
+﻿/* Common styling for divs */
+.div1, .div2, .div3, .div4, .div5 {
+    margin: auto;
+    width: 40%;
+    border-radius: 5%;
+    text-align: center;
+    background-color: #F2F2F2;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+/* Styling for input fields */
+input[type=text], input[type=number] {
+    padding: 10px;
+    background-color: #479ea1;
+    border: 2px solid #544167;
+    border-radius: 5px;
+    color: black;
+    font-size: 15pt;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+/* Styling for the Save button */
+.savebottommargin {
+    text-align: center;
+    margin: auto;
+    margin-top: 2%;
+    width: 40%;
+}
+
+.savebottom {
+    font-size: 18pt;
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.savebottom:hover {
+    background-color: #45a049;
+}
+
+/* Styling for messages */
+span {
+    margin:auto;
+    display: block;
+    margin-top: 20px;
+    font-size: 18px;
+    color: #333;
+}
+.spancenter{
+    text-align:center;
+}
+/* Styling for links */
+.divtoinputpage, .divtoinputpage1 {
+    background-color: #F2F2F2;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    display: inline-block;
+    margin-top: 20px;
+    color: black;
+}
+
+.divtoinputpage1 {
+    background-color: #FFD700; /* Yellow background for error messages */
+}
+
+.thelinktoinputpage {
+    display: inline-block;
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+/* Styling for span with aquamarine color */
+span {
+    color: aquamarine;
+}

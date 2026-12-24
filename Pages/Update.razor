@@ -1,0 +1,62 @@
+﻿@page "/Update/{id:int}/{FirstName}/{LastName}/{age:int}/{Birth:int}/{password}"
+@layout OtherLayout 
+<link href="css/inputpage.css" rel="stylesheet" />
+@inject Microsoft.AspNetCore.Components.NavigationManager navigationManager
+<title>.Update page.</title>
+
+<h3>Update</h3>
+<div class="div1">
+    <b>Firstname:</b>
+    <br />
+    <input type="text" @bind-value=FirstName>
+</div>
+
+<div class="div2">
+    <b>Lastname:</b>
+    <br />
+    <input type="text" @bind-value=LastName>
+</div>
+
+<div class="div3">
+    <b>Your age:</b>
+    <br />
+    <input type="number" @bind-value=age>
+</div>
+
+<div class="div4">
+    <b>Your Birth year:</b>
+    <br />
+    <input type="number" @bind-value=Birth>
+</div>
+<div class="div5">
+    <b>password:</b>
+    <br />
+    <input type="text" @bind-value=password>
+</div>
+<div class="savebottommargin"><button @onclick="Save" class="savebottom">Update</button></div>
+
+@code {
+    [Parameter]
+    public int id{ get; set; }
+    [Parameter]
+    public int age { get; set; }
+    [Parameter]
+    public int Birth { get; set; }
+
+    [Parameter]
+    public string FirstName { get; set; }
+    [Parameter]
+    public string LastName { get; set; }
+    [Parameter]
+    public string password { get; set; }
+    protected void Save() 
+    {
+        string sql = $"UPDATE [Table] SET [FirstName] = '{FirstName}' ,[LastName] = '{LastName}',[age] = '{age}' ,[Birth] = '{Birth}' ,[password] = '{password}' WHERE [Id] = {id}";
+
+     Dal.Execute(sql);
+        navigationManager.NavigateTo("/Receive");
+
+    }
+
+
+}

@@ -1,0 +1,57 @@
+﻿@inherits LayoutComponentBase
+@inject IJSRuntime JSRuntime
+
+<link href="css/stylesheet.css" rel="stylesheet" />
+
+<ul class="nav">
+    <li>
+        <div class="randomcolor">
+            <button type="button" onclick="fun3()" title="change the color the way you like!">Set color</button>
+        </div>
+    </li>
+
+    <li id="main" class="dropdown">
+        <a class="home" href="/Main"><strong>Home</strong></a>
+    </li>
+
+    <li id="galery" class="dropdown">
+        <a title="Humer Sympson :)" href="/Galery">GALERY</a>
+    </li>
+
+
+    <li class="dropdown">
+        <div class="dropbtn">Programming languages</div>
+        <div class="dropdown-content divim">
+            <a href="/Python">Python</a>
+            <a href="/C-sharp">C#</a>
+            <a href="/HTML">HTML</a>
+        </div>
+    </li>
+    <li class="dropdown">
+        <div class="dropbtn">** Games **</div>
+        <div class="dropdown-content divim">
+            <a title="hangman!" href="/Word_Guessing_game">Word-Guesing</a>
+            <a title="you need to move the words to the right order" href="/C-sharp">Word order</a>
+            <a title="let's see you!!'" href="/cards_memory">Memory_cards</a>
+            <a title="nice animation for Hanoca"href="/hanocia">Hanocia</a>
+        </div>
+    </li>
+
+    <li class="clock divim" id="time">
+    </li>
+</ul>
+<main> @Body</main>
+
+
+@code {
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        JSRuntime.InvokeAsync<string>("changecolor");
+        JSRuntime.InvokeAsync<string>("date");
+        JSRuntime.InvokeAsync<string>("displayTime");
+        JSRuntime.InvokeAsync<string>("getName");
+
+    }
+}
+  

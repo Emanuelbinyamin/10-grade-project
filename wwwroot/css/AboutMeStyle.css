@@ -1,0 +1,105 @@
+﻿
+img {
+    width: 200px;
+    height: 200px;
+   
+}
+.img2 {
+    width:400px;
+    height: auto;
+}
+.header {
+    padding: 20px;
+    text-align: center;
+    background-color: black;
+    font-size: 50px;
+}
+.footer, .header {
+    background-color: black;
+    color: white;
+}
+.footer {
+    padding: 20px;
+    text-align: center;
+    font-size: 30px;
+}
+
+p {
+    color: black;
+    font-family: 'Helvetica', sans-serif;
+}
+
+.row {
+    display: table;
+    font-size: 16pt;
+    font-family: 'Times New Roman', Times, serif;
+    text-align: center;
+}
+
+.leftcolumn {
+    float: left;
+    width: 1000px;
+    padding: 20px;
+    background-color: #b697cc;
+    height: 1000px;
+}
+
+
+.rightcolumn {
+    float: left;
+    width:519px;
+    padding: 20px;
+    background-color: #808080;
+    height: 1000px;
+}
+div{text-align:center;}
+b:hover {
+    color: #144272;
+}
+
+.learning-resources {
+    padding: 25px;
+    margin-top: 5px;
+    list-style-type:none;
+}
+
+    .learning-resources li {
+        font-family: 'Roboto', sans-serif;
+        font-size: 20px;
+        margin:auto;
+        width: 40%;
+        margin-bottom: 13px;
+        float: none;
+        color: black;   
+        border-bottom: 2px solid chocolate;
+
+    }
+.learning-resources li:hover {
+            color: #698474;
+        }
+sub{font-size:17pt;}
+
+
+.divtoinfotmationpage {
+    margin-top:60px;
+    background-color: #F2F2F2;
+    padding: 50px;
+    border-radius: 10px;
+    text-align: center;
+    display: inline-block;
+    
+}
+
+    .divtoinfotmationpage p {
+        font-size: 25px;
+        margin-bottom: 10px
+    }
+
+.thelinktoinformationpage {
+    display: inline-block;
+    background-color: #4c74af;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+}

@@ -1,0 +1,67 @@
+﻿@page "/Login"
+@layout OtherLayout
+<link href="css/inputpage.css" rel="stylesheet" />
+<title>log in</title>
+@inject Microsoft.AspNetCore.Components.NavigationManager navigationManager
+
+
+<div class="div1">
+    <b>Firstname:</b>
+<br />
+<input type="text" @bind-value=FirstName>
+</div>
+
+<div class="div2">
+    <b>Lastname:</b>
+    <br />
+<input type="text" @bind-value=LastName>
+</div><div class="div3">
+    <b>password:</b>
+    <br />
+    <input type="text" @bind-value=password>
+</div>
+<div class="savebottommargin"><button @onclick="GetData" class="savebottom">lets see-          @((MarkupString)enter)</button></div>
+
+
+@code {
+    @using System.Data;
+    private string password="";
+    private string FirstName="";
+    private string LastName="";
+    private string enter;
+    private void ToTableString(DataTable dataTable)
+    {
+        int count = 0;
+        for (int i = 0; i < dataTable.Rows.Count; i++)
+        {
+            string FirstName1 = dataTable.Rows[i]["FirstName"].ToString();
+            string LastName1 = dataTable.Rows[i]["LastName"].ToString();
+            string password1 = dataTable.Rows[i]["password"].ToString();
+            if ((password == password1) && (FirstName == FirstName1) && (LastName == LastName1))//אני יוצא מנקודת ההנחה שיש רק משמש אחד עם אותה סיסמה ואותו פרטים
+            {
+                count++;
+            }
+
+        }
+        if(count>0)
+            enter = "<a href='/Main'>enter</a>";
+        
+        else
+            {
+                enter = "<a href='/Input'>SIGN UP</a>";
+
+            }
+           
+    }
+
+    protected void GetData()//מפעילה את הפעולה המביאה את הנתונים ממסד הנתונים ודואגת להציגו בעמוד
+    {
+        string sqlSelect = $"SELECT * FROM [Table] ORDER BY [password],[FirstName],[LastName]";
+
+        DataTable dataTable = Dal.GetDataTable(sqlSelect);
+        ToTableString(dataTable);
+
+    }
+
+    
+}

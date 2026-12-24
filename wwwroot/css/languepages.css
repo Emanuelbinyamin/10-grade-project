@@ -1,0 +1,67 @@
+﻿body {
+    background-repeat: no-repeat;
+    background-image: url('../images/langueimag5.jpg');
+    background-size: cover;
+}
+
+/*הכל באמצע-יותר יפה בשבילי(כל אחד והסגנון שלו)כן*/
+h2 ,h1 ,p, pre, .informatinTolangue {
+    text-align: center;
+}
+
+img{border-radius:10px;}
+
+p,pre{font-size:17pt}
+
+.img1{position:absolute;
+    top:10%;
+    right:1%;
+    width:200px;
+    height:200px;
+}
+
+.img2 {
+    position: absolute;
+    top: 10%;
+    left: 2%;
+    width: 200px;
+    height: 250px;
+}
+
+.learning-resources {
+    padding: 20px;
+    margin-top: 15px;
+}
+
+    .learning-resources h2 {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
+    .learning-resources ul {
+        list-style-type: none;
+    }
+
+    .learning-resources li {
+        margin: auto;
+        width: 40%;
+        margin-bottom: 10px;
+        float: none;
+    }
+
+    .learning-resources a {     
+        border-radius: 20px;
+        display:block;
+        background-color:aqua;
+        color: #0b0b0b;
+        text-decoration: none;
+        transition: color 0.2s ease;
+        font-size:16pt;
+    }
+
+        .learning-resources a:hover {
+            color: #213e55;
+            font-size:18pt;
+        }
+
+
